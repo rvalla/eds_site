@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="assets/img/icon_64.png"  type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta property="og:title" content="Escuela Del Sol" />
+	<meta property="og:description" content="El sitio donde compartimos herramientas y desafíos." />
+	<meta property="og:image" content="https://gitlab.com/matedulab/matedulab.gitlab.io/-/raw/master/public/assets/img/banner.png" />
+  <link rel="stylesheet" href="assets/css/page.css">
+  <title>Escuela del Sol: herramientas y desafíos</title>
+</head>
+
+<body>
+  <div class="page">
+	<div class="container-1c">
+	<div class="box">
+    <img class='red' src='assets/img/escueladelsol.png' style='width:75%'>
+		<p>En este sitio compartimos algunas pequeñas herramientas y aplicaciones que nos sirven para facilitar nuestra
+		tarea docente. Si buscás el sitio oficial de la escuela dirigite a
+		<a href="https://escueladelsol.com.ar" target="_blanck">escueladelsol.com.ar</a>. También podés buscarnos en las
+		redes sociales (abajo de todo encontrás botones para eso).</p>
+		<p>Si bien desarrollamos estas herramientas teniendo en cuenta especialmente a nuestros alumnos y alumnas desde
+		las distintas áreas de la escuela, podés usarlas y compartirlas libremente. Si tenés comentarios o sugerencias
+		<a href="mailto:rvalla@eds.edu.ar">contactate</a>.</p>
+	</div>
+	</div>
+	<div class="container-2c">
+	<div class="box">
+				<h2>Poliominós</h2>
+				<p class="t_left">Los <i>poliominós</i> son figuras construidas con un cierto número de cuadrados que comparten
+				al menos un lado. Tienen un nombre especial según la cantidad de cuadrados que los componen. Un <i>tetraminó</i>
+				tiene 4 cuadrados (las famosísimas piezas del <i>tetris</i>), mientras que un <i>pentaminó</i> tiene 5.</p>
+				<p class="t_left">Existen 5 <i>tetraminós</i> distintos. Consideramos que dos <i>poliominós</i> son
+				<i>distintos</i> si no existe una manera de rotar o voltear uno para que quede igual al otro. ¿Te animás
+				a averiguar cuántos <i>pentaminós</i> distintos existen?</p>
+				<img class="big" src="/assets/img/polyominos_ex.jpg" />
+	</div>
+	<div class="box">
+				<p>Acá podés configurar un tablero para dibujar con <i>poliominós</i>. Podés decidir el tamaño de los
+				<i>poliominós</i>, el ancho de la grilla y el color de fondo.</p>
+				<p>Podés dibujar tocando la pantalla (con el
+				dedo o con el mouse) o también usar las flechas del teclado para ir agregando cuadrados.</p>
+				<p>Si usás un teclado
+				podés borrar con la tecla DEL y descargar el dibujo con S.</p>
+				<form action="/scripts/polyominos.html">
+				<label for="squares" style="width: 49%;">cuadrados:</label>
+				<label for="grid_size" style="width: 49%;">grilla:</label><br>
+				<input type="text" id="squares" name="polyominos_size" value="5" style="width: 49%;">
+				<input type="text" id="grid_size" name="grid" value="16" style="width: 49%;"><br>
+				<label for="background" style="width: 98%;">fondo (r,g,b):</label><br>
+				<input type="text" id="background" name="background" value="230,220,200" style="width: 98%;"><br>
+				<br><input type="submit" value="Ir al tablero">
+				</form>
+	</div>
+	<div class="box">
+				<h2>Policubos</h2>
+				<p class="t_left">Los <i>policubos</i> son como los poliominós pero se construyen con cubos. Ya no son figuras
+				en las que los cuadrados comparten un lado, son cuerpos en los que los cubos comparten una cara.
+				¡También existió un juego con estos! El espectacular
+				<a href="https://en.wikipedia.org/wiki/Blockout">Block out</a>.</p>
+				<p>Si considerás 4 cubos ya no hay sólo 5 cuerpos.
+				¡Hay 7!. ¿Cuáles serán?</p>
+				<p>Dato interesante: uno de los <i>tetracubos</i> es <i>quiral</i>. O sea que, no importa como lo rotes o traslades,
+				nunca va a ser igual que su reflejo. La <i>quiralidad</i> es una asimetría muy especial. ¡Cómo tus manos!</p>
+				<img class="big" src="/assets/img/polycubes_ex.jpg" />
+	</div>
+	<div class="box">
+				<p>En el tablero de los <i>policubos</i> además de decidir el tamaño de los
+				<i>policubos</i>, el ancho de la grilla y el color de fondo, también podés decidir con cuántos
+				niveles de profundidad trabajar.</p>
+				<p>Podés dibujar tocando la pantalla (con el
+				dedo o con el mouse) y usar los botones <b>+</b> y <b>-</b> para cambiar el nivel de profundidad.</p>
+				<p>Si usás un teclado podés agregar cubos en el nivel activo con las flechas y usar <b>+</b> y <b>-</b> para
+				agregarlos adelante o atrás. Podés borrar con la tecla DEL y descargar el dibujo con S.</p>
+				<form action="/scripts/polycubes.html">
+				<label for="squares" style="width: 49%;">cubos:</label>
+				<label for="grid_size" style="width: 49%;">grilla:</label><br>
+				<input type="text" id="squares" name="polyominos_size" value="4" style="width: 49%;">
+				<input type="text" id="grid_size" name="grid" value="16" style="width: 49%;"><br>
+				<label for="background" style="width: 49%;">profundidad:</label>
+				<label for="background" style="width: 49%;">fondo (r,g,b):</label></br>
+				<input type="text" id="depth" name="depth" value="4" style="width: 49%;">
+				<input type="text" id="background" name="background" value="230,220,200" style="width: 49%;"><br>
+				<br><input type="submit" value="Ir al tablero">
+				</form>
+	</div>
+	</div>
+  <div class="container-1c">
+	<div class="box">
+		<table style="width: 60%;">
+			<tr>
+        <td><a href="https://escueladelsol.com.ar">
+          <img class="icon" src="/assets/img/icon.png" /></a></td>
+        <td><a href="https://www.instagram.com/escueladelsolok">
+          <img class="icon" src="/assets/img/instagram.png" /></a></td>
+        <td><a href="https://www.facebook.com/escuelads/">
+          <img class="icon" src="/assets/img/fb.png" /></a></td>
+        <td><a href="https://www.linkedin.com/company/escuela-del-sol">
+          <img class="icon" src="/assets/img/linkedin.png" /></a></td>
+        <td><a href="https://gitlab.com/escueladelsol/">
+          <img class="icon" src="/assets/img/gitlab.png" /></a></td>
+      </tr>
+		</table>
+	</div>
+	</div>
+</body>
+</html>
