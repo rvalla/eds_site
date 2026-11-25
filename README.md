@@ -7,4 +7,13 @@ tools and applications to make what we teach easier and more enjoyable. You can 
 [the site](https://escueladelsol.gitlab.io) to
 learn more.  
 
+## Who helped us?
+
+In this project, as well as studying on our own, we received help from a number of large language models,
+in particular:
+
+- [Anthropic's Claude](https://claude.ai)
+- [Liquid AI's LFM2.5-2.6B](https://playground.liquid.ai)
+- [Proton's Lumo](https://lumo.proton.me)
+
 Feel free to contact us by [mail](mailto:rvalla@eds.edu.ar).

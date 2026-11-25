@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<meta charset="utf-8">
+  <link rel="icon" href="assets/img/icon_64.png"  type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta property="og:title" content="Explorando el Braille" />
+	<meta property="og:description" content="Herramiento para explorar y estudiar el sistema Braille." />
+	<meta property="og:image" content="https://gitlab.com/rodrigovalla/rodrigovalla.gitlab.io/-/raw/master/public/assets/img/polyominosex.jpg" />
+  <link rel="stylesheet" href="../assets/css/page.css">
+  <title>Explorando el Braille</title>
+</head>
+ 
+<body>
+<main>
+  <div class="page">
+  
+  <header>
+	<div class="container-1c">
+	<div class="box">
+    <h1>Explorando el Braille</h1>
+    <p>Con esta herramienta podés estudiar cómo funciona el <i>sistema Braille</i>. Podés usar los botones
+    para agregar letras a tu mensaje o escribir directamente con el teclado en el cuadro de texto.</p>
+  </div>
+  </div>
+  </header>
+
+  <div class="container-2c">
+	<div class="box">
+    <h2>Tu mensaje</h2>
+    <textarea autofocus id="txt" placeholder="Acá podés escribir…" aria-label="Mensaje"></textarea>
+    <div class="keys" id="keys"></div>
+  </div>
+
+  <div class="box">
+    <h2>En Braille</h2>
+    <div id="out" aria-live="polite"></div>
+  </div>
+  </div>
+
+  <footer>
+	<div class="container-1c">
+	<div class="box">
+    <p>Esta pequeña aplicación fue desarrollada con la gran ayuda de <a href="https://claude.ai/">Claude
+    Sonnet 5.5</a> de <a href="https://www.anthropic.com">Anthropic</a>.</p>
+  </div>
+  </div>
+  </footer>
+  
+</main>
+
+<script>
+// Puntos de cada celda (numeración Braille: 1-2-3 columna izquierda, 4-5-6 derecha)
+const L = {
+  a:[1], b:[1,2], c:[1,4], d:[1,4,5], e:[1,5], f:[1,2,4], g:[1,2,4,5], h:[1,2,5],
+  i:[2,4], j:[2,4,5], k:[1,3], l:[1,2,3], m:[1,3,4], n:[1,3,4,5], o:[1,3,5], p:[1,2,3,4],
+  q:[1,2,3,4,5], r:[1,2,3,5], s:[2,3,4], t:[2,3,4,5], u:[1,3,6], v:[1,2,3,6], w:[2,4,5,6], x:[1,3,4,6],
+  y:[1,3,4,5,6], z:[1,3,5,6], 'ñ':[1,2,4,5,6], 'á':[1,2,3,5,6], 'é':[2,3,4,6], 'í':[3,4], 'ó':[3,4,6], 'ú':[2,3,4,5,6],
+  'ü':[1,2,5,6]
+};
+const P = { '.':[3], ',':[2], ';':[2,3], ':':[2,5], '?':[2,6], '¿':[2,6],
+  '!':[2,3,5], '¡':[2,3,5], '-':[3,6], '"':[2,3,6], '(':[1,2,6], ')':[3,4,5],
+  '*':[3,5], '@':[5], '=':[2,3,5,6]};
+const DIGITS = '1234567890'; // 1-9 y 0 usan las formas de a-j
+const NUM_SIGN = [3,4,5,6], CAP_SIGN = [4,6];
+
+function digitDots(d) { return L['abcdefghij'[(+d + 9) % 10]]; }
+const isLetter = c => c.toLowerCase() in L;
+const isUpper = c => isLetter(c) && c !== c.toLowerCase();
+
+// Convierte el texto en una lista de celdas {dots, label}
+function toCells(text) {
+  const cells = [];
+  let inNumber = false, capsWord = false;
+  const chars = [...text];
+  chars.forEach((c, i) => {
+    //if (c === '\n') { cells.push({ br: true }); inNumber = capsWord = false; return; }
+    if (DIGITS.includes(c)) {
+      if (!inNumber) { cells.push({ dots: NUM_SIGN, label: '#' }); inNumber = true; }
+      cells.push({ dots: digitDots(c), label: c }); return;
+    }
+    inNumber = false;
+    if (isLetter(c)) {
+      if (isUpper(c) && !capsWord) {
+        const prev = chars[i - 1], next = chars[i + 1];
+        const startsWord = !(prev && isLetter(prev));
+        if (startsWord && next && isUpper(next)) {          // palabra toda en mayúsculas
+          cells.push({ dots: CAP_SIGN, label: '↑' }, { dots: CAP_SIGN, label: '↑' });
+          capsWord = true;
+        } else cells.push({ dots: CAP_SIGN, label: '↑' });  // una sola mayúscula
+      }
+      cells.push({ dots: L[c.toLowerCase()], label: c });
+      return;
+    }
+    capsWord = false;
+    if (c === ' ' || c === '\t') cells.push({ dots: [], label: '' });
+    else if (P[c]) cells.push({ dots: P[c], label: c });
+    // los demás caracteres no tienen representación aquí y se omiten
+  });
+  return cells;
+}
+
+const NS = 'http://www.w3.org/2000/svg';
+const POS = { 1:[12,13], 2:[12,37], 3:[12,61], 4:[28,13], 5:[28,37], 6:[28,61] };
+
+function drawCell(dots, label) {
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 40 74');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', dots.length ? 'puntos ' + dots.join(', ') : 'espacio');
+  for (let n = 1; n <= 6; n++) {
+    const on = dots.includes(n);
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', POS[n][0]); c.setAttribute('cy', POS[n][1]);
+    c.setAttribute('r', on ? 5 : 2.5);
+    c.setAttribute('fill', on ? '#d29a19' : '#f9ae3e');
+    svg.appendChild(c);
+  }
+  const wrap = document.createElement('div');
+  wrap.className = 'cell';
+  wrap.append(svg);
+  return wrap;
+}
+
+const txt = document.getElementById('txt');
+const out = document.getElementById('out');
+
+function render() {
+  out.replaceChildren();
+  const cells = toCells(txt.value);
+  if (!cells.length) {
+    const p = document.createElement('span');
+    p.className = 'empty'; p.textContent = 'Nada que mostrar todavía...';
+    out.appendChild(p); return;
+  }
+  cells.forEach(c => {
+    if (c.br) { const b = document.createElement('div'); b.className = 'br'; out.appendChild(b); }
+    else out.appendChild(drawCell(c.dots, c.label));
+  });
+}
+
+// Teclas: letras, números y acciones
+const keys = document.getElementById('keys');
+let shift = false;
+function addKey(label, onClick, cls) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = label; if (cls) b.className = cls;
+  b.addEventListener('click', onClick); keys.appendChild(b); return b;
+}
+function insert(s) { txt.value += s; render();}
+
+[...'abcdefghijklmnñopqrstuvwxyz'].forEach(ch =>
+  addKey(ch.toUpperCase(), () => { insert(shift ? ch.toUpperCase() : ch); if (shift) setShift(false); }));
+[...'áéíóúü'].forEach(ch => addKey(ch, () => insert(ch)));
+[...'1234567890'].forEach(d => addKey(d, () => insert(d)));
+[...'.,;?!'].forEach(p => addKey(p, () => insert(p)));
+addKey('Espacio', () => insert(' '), 'wide');
+addKey('Borrar', () => { txt.value = [...txt.value].slice(0, -1).join(''); render(); }, 'wide');
+addKey('Limpiar', () => { txt.value = ''; render(); }, 'wide');
+
+txt.addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
