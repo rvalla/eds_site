@@ -24,7 +24,7 @@ body {
   margin-bottom: auto;
 }
 
-.container-1c, .container-2c {
+.container-1c, .container-2c, .container-f2c {
   display: grid;
   width: 100%;
   margin-right: auto;
@@ -38,7 +38,7 @@ body {
   grid-template-columns: 1fr;
 }
 
-.container-2c {
+.container-2c, .container-f2c {
   grid-template-columns: 1fr 1fr;
 }
 
@@ -65,9 +65,10 @@ body {
 textarea {
   width: 100%;
   font-size: 1.3em;
-  min-height: 15vh;
+  min-height: 20vh;
   resize: vertical;
-  margin-bottom: 10px;
+  margin-top: 16px;
+  margin-bottom: 16px;
   padding: 10px;
   color: #0d131a;
   background: #e5deca;
@@ -77,6 +78,13 @@ textarea {
 
 textarea:focus {
   outline: none;
+}
+
+#out {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 4px;
+  align-items: flex-start;
 }
 
 @media screen and (max-width: 1600px) {
@@ -204,14 +212,6 @@ button.wide {
   grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
   gap: 4px;
   margin-top: 8px;
-}
-
-#out {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 4px;
-  min-height: 80px;
-  align-items: flex-start;
 }
 
 input {
